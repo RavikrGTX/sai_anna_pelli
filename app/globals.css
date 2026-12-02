@@ -1,26 +1,319 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────────── Tokens ───────────────────────────── */
+@theme {
+  --color-burgundy: #641c2b;
+  --color-maroon: #3b101b;
+  --color-maroon-deep: #250910;
+  --color-gold: #c6a15b;
+  --color-gold-gloss: #d8b66a;
+  --color-gold-light: #f1dca0;
+  --color-gold-dark: #8c6a2e;
+  --color-ivory: #faf4e8;
+  --color-ivory-deep: #f2e7d1;
+  --color-rose: #c58c87;
+  --color-ink: #3b101b;
+  --color-kumkum: #a8162f;
+  --color-turmeric: #dba52a;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", serif;
+  --font-telugu-display: var(--font-ramaraja), var(--font-noto-telugu), serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────────────────────────── Base ───────────────────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-maroon-deep);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-maroon);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.te {
+  font-family: var(--font-telugu);
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+.te-display {
+  font-family: var(--font-telugu-display);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Small caps label used across chapters */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* ───────────────────────────── Metallic gold ─────────────────────────────
+   A foil is not a gradient from yellow to orange: it is a dark base metal with
+   narrow, bright specular bands. The sheen animates slowly, like light moving
+   across a printed card as you tilt it. */
+.foil {
+  background-image: linear-gradient(
+    105deg,
+    #7d5c24 0%,
+    #b8924a 14%,
+    #e9d08e 24%,
+    #fff3c8 29%,
+    #d8b66a 35%,
+    #a07c3a 50%,
+    #c6a15b 62%,
+    #f4e2a6 72%,
+    #b38d47 82%,
+    #7d5c24 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: foil-sheen 9s ease-in-out infinite alternate;
+}
+.foil-shadow {
+  filter: drop-shadow(0 1px 0 rgba(59, 16, 27, 0.35)) drop-shadow(0 6px 18px rgba(59, 16, 27, 0.18));
+}
+.on-dark .foil-shadow,
+.foil-shadow-dark {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 0 22px rgba(216, 182, 106, 0.18));
+}
+@keyframes foil-sheen {
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* Gold hairline rule */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold) 20%, var(--color-gold-light) 50%, var(--color-gold) 80%, transparent);
+}
+
+/* ───────────────────────────── Paper & surfaces ───────────────────────────── */
+.paper {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(140% 90% at 50% 110%, rgba(198, 161, 91, 0.16), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.velvet {
+  background-color: var(--color-maroon);
+  background-image:
+    radial-gradient(90% 70% at 50% 30%, rgba(100, 28, 43, 0.85), transparent 70%),
+    radial-gradient(120% 80% at 50% 120%, rgba(0, 0, 0, 0.45), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .6 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-ivory);
+}
+
+/* Muggu / kolam dot lattice used as a whisper-quiet ground on dark chapters */
+.muggu {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-width='.8' opacity='.55'%3E%3Cpath d='M32 8c9 0 15 6 15 15 0-9 6-15 15-15M32 8c-9 0-15 6-15 15 0-9-6-15-15-15M32 56c9 0 15-6 15-15 0 9 6 15 15 15M32 56c-9 0-15-6-15-15 0 9-6 15-15 15'/%3E%3C/g%3E%3Cg fill='%23C6A15B' opacity='.6'%3E%3Ccircle cx='32' cy='32' r='1.3'/%3E%3Ccircle cx='0' cy='0' r='1.3'/%3E%3Ccircle cx='64' cy='0' r='1.3'/%3E%3Ccircle cx='0' cy='64' r='1.3'/%3E%3Ccircle cx='64' cy='64' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* A fine double frame, like the border on a printed patrika */
+.patrika-frame {
+  position: relative;
+}
+.patrika-frame::before,
+.patrika-frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+}
+.patrika-frame::before {
+  inset: 10px;
+}
+.patrika-frame::after {
+  inset: 15px;
+  border-color: rgba(198, 161, 91, 0.3);
+}
+
+/* Buttons — engraved, not pill-shaped */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-maroon);
+  background: linear-gradient(180deg, #f1dca0 0%, #d8b66a 45%, #b8924a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.9),
+    inset 0 -1px 0 rgba(125, 92, 36, 0.6),
+    0 6px 18px -8px rgba(59, 16, 27, 0.6);
+  transition: transform 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk), filter 0.4s;
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  transition: background-color 0.4s var(--ease-silk), color 0.4s var(--ease-silk);
+}
+.btn-line:hover {
+  background-color: rgba(198, 161, 91, 0.14);
+}
+
+/* Flame flicker for the brass deepam */
+@keyframes flame {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); }
+  25% { transform: scale(0.96, 1.05) rotate(1.5deg); }
+  50% { transform: scale(1.03, 0.97) rotate(-0.5deg); }
+  75% { transform: scale(0.98, 1.04) rotate(1deg); }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 1.8s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.8; }
+}
+.flame-glow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+
+/* Toranam leaves sway on a long, uneven period */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: sway 6s ease-in-out infinite;
+}
+
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+.slow-spin {
+  animation: slow-spin 120s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .foil, .flame, .flame-glow, .sway, .slow-spin {
+    animation: none !important;
+  }
+}
+
+/* Playfair and Cormorant default to old-style figures; dates read better lining. */
+body {
+  font-variant-numeric: lining-nums;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ───────────────────────────── Couple tag ───────────────────────────── */
+.couple-tag-plate,
+.couple-tag-plate-dark {
+  border-block: 1px solid rgba(198, 161, 91, 0.6);
+  overflow: hidden;
+}
+.couple-tag-plate {
+  background: linear-gradient(180deg, rgba(255, 250, 235, 0.9), rgba(242, 231, 209, 0.7));
+}
+.couple-tag-plate-dark {
+  background: linear-gradient(180deg, rgba(100, 28, 43, 0.55), rgba(37, 9, 16, 0.55));
+  box-shadow: 0 0 28px -6px rgba(216, 182, 106, 0.35);
+}
+/* a slow highlight that crosses the plate */
+.couple-tag-plate::after,
+.couple-tag-plate-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 243, 200, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: tag-glint 5.5s var(--ease-silk) 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes tag-glint {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(120%); }
+}
+.couple-tag-wing {
+  position: relative;
+  width: 2.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold));
+}
+.couple-tag-wing::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold-dark));
+}
+.couple-tag-wing-r {
+  transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .couple-tag-plate::after,
+  .couple-tag-plate-dark::after { animation: none; display: none; }
 }
