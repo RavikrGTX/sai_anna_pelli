@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ChevronDown } from "lucide-react";
+import { useRef, useState } from "react";
 import { Divider, LotusMandala, Toranam } from "@/components/ornaments";
 import { wedding } from "@/lib/wedding";
 import { useExperience } from "./ExperienceProvider";
@@ -114,23 +115,7 @@ export function Invocation() {
         </motion.div>
       </motion.div>
 
-      <motion.a
-        href="#shloka"
-        className="relative z-10 mt-6 flex flex-col items-center gap-2 text-gold-dark"
-        initial={{ opacity: 0 }}
-        animate={opened ? { opacity: 1 } : {}}
-        transition={{ duration: 1.2, delay: base + 2.8 }}
-        aria-label="Begin the story"
-      >
-        <span className="eyebrow text-[0.6rem]">Begin</span>
-        <span className="relative block h-12 w-px overflow-hidden bg-gold/25">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-1/2 bg-gold"
-            animate={{ y: ["-100%", "200%"] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
-      </motion.a>
+      <ScrollHint show={opened} delay={base + 2.6} />
     </section>
   );
 }
@@ -147,5 +132,52 @@ function Name({ text, delay, opened }: { text: string; delay: number; opened: bo
     >
       <span className="foil foil-shadow inline-block pr-[0.08em]">{text}</span>
     </motion.span>
+  );
+}
+
+/**
+ * Many guests open the link, see the names and stop. This floats above the
+ * fold, impossible to miss, and bows out for good once they begin to scroll.
+ */
+function ScrollHint({ show, delay }: { show: boolean; delay: number }) {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const [gone, setGone] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    if (y > 60) setGone(true);
+  });
+
+  return (
+    <AnimatePresence>
+      {show && !gone && (
+        <motion.a
+          key="hint"
+          href="#shloka"
+          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-40 w-max md:bottom-10 md:left-1/2 md:-translate-x-1/2"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 1, delay, ease } }}
+          exit={{ opacity: 0, y: 12, transition: { duration: 0.5 } }}
+          aria-label="Scroll down to read the invitation"
+        >
+          <span className="relative flex items-center gap-2.5 rounded-full bg-maroon/95 py-2 pr-2 pl-4 whitespace-nowrap md:py-2.5 md:pl-5 shadow-[0_12px_30px_-10px_rgba(37,9,16,.8)] ring-1 ring-gold/60 backdrop-blur-sm">
+            {!reduce && <span aria-hidden className="absolute -inset-1 animate-ping rounded-full ring-2 ring-gold/40 [animation-duration:2.4s]" />}
+            <span className="flex flex-col items-start leading-tight">
+              <span className="font-sans text-[0.66rem] font-semibold tracking-[0.16em] text-gold-light uppercase md:tracking-[0.22em]">Scroll down</span>
+              <span lang="te" className="te text-[0.72rem] leading-snug text-ivory/75">
+                కిందకు స్క్రోల్ చేయండి
+              </span>
+            </span>
+            <motion.span
+              aria-hidden
+              className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-b from-gold-light via-gold-gloss to-gold-dark text-maroon"
+              animate={reduce ? {} : { y: [0, 4, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronDown className="h-4.5 w-4.5" strokeWidth={2.25} />
+            </motion.span>
+          </span>
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 }
