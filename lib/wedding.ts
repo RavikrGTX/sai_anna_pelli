@@ -150,8 +150,8 @@ export const wedding = {
    * framed placeholder; drop images in /public/photos and set the path, e.g. "/photos/sai.jpg".
    */
   photos: [
-    { src: "", alt: "Sai Kumar", caption: "Sai Kumar", captionTe: "సాయి కుమార్" },
-    { src: "", alt: "Ramya", caption: "Ramya", captionTe: "రమ్య" },
+    { src: "/photos/groom.jpg", alt: "Sai Kumar, the groom", caption: "Sai Kumar", captionTe: "సాయి కుమార్" },
+    { src: "/photos/bride.jpg", alt: "Ramya, the bride", caption: "Ramya", captionTe: "రమ్య" },
   ],
 
   music: {

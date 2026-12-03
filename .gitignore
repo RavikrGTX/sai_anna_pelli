@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-size originals of the portraits (web versions live in public/photos)
+/source-photos/
