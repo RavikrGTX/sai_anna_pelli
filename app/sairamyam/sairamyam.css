@@ -1,4 +1,10 @@
-@import "tailwindcss";
+/*
+ * Sai Kumar & Ramya — the invitation's own stylesheet. Loaded only by app/sairamyam/layout.tsx,
+ * so none of it (tokens, html/body rules, utilities) reaches the landing page.
+ * Tailwind scans only this folder, so the landing page's classes never end up here either.
+ */
+@import "tailwindcss" source(none);
+@source "./";
 
 /* ───────────────────────────── Tokens ───────────────────────────── */
 @theme {
@@ -41,6 +47,20 @@ body {
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* The wrapper in layout.tsx that carries the next/font variables. The font tokens above are
+   declared on :root, where those variables don't exist yet, so they are declared again here,
+   where they resolve; body's font-family is restated for the same reason. `display: contents`
+   means the wrapper adds no box, so layout, sticky and scrolling behave as before. */
+.sairamyam-root {
+  display: contents;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", serif;
+  --font-telugu-display: var(--font-ramaraja), var(--font-noto-telugu), serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-serif);
 }
 
 body.is-locked {

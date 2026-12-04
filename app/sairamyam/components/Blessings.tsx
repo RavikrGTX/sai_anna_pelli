@@ -1,7 +1,7 @@
 "use client";
 
-import { Corner } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Corner } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { ChapterMark, Reveal } from "./primitives";
 
 /** The hosts who invite the guests. */

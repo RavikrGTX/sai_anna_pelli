@@ -2,8 +2,8 @@
 
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Divider } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Divider } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { ChapterMark, Reveal } from "./primitives";
 
 const WIDE = "(min-width: 768px)";

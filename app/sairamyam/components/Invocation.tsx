@@ -4,8 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { useRef, useState } from "react";
-import { Divider, LotusMandala, Toranam } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Divider, LotusMandala, Toranam } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { useExperience } from "./ExperienceProvider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -63,7 +63,7 @@ export function Invocation() {
 
         <motion.div {...show(0.25)} className="mt-6 md:mt-8">
           <Image
-            src="/art/ganesha-maroon.png"
+            src="/sairamyam/art/ganesha-maroon.png"
             alt="Sri Vinayaka, as drawn on the invitation"
             width={333}
             height={422}

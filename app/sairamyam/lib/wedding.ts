@@ -4,6 +4,14 @@
  * kept in /source-card). Edit here — components only read from this file.
  */
 
+import { SITE_URL } from "@/lib/site";
+
+/** This couple's path on the site: joinourmarriage.com/<slug>. Assets live in /public/<slug>/. */
+export const SLUG = "sairamyam";
+
+/** The address guests share: always the public domain, whichever host the page was opened on. */
+export const INVITE_URL = `${SITE_URL}/${SLUG}`;
+
 export const wedding = {
   groom: {
     name: "Sai Kumar",
@@ -138,8 +146,8 @@ export const wedding = {
   },
 
   card: {
-    english: { src: "/card/card1.jpg", width: 1400, height: 1898, alt: "The printed wedding invitation, English side" },
-    telugu: { src: "/card/card2.jpg", width: 1400, height: 1958, alt: "The printed wedding invitation, Telugu side" },
+    english: { src: "/sairamyam/card/card1.jpg", width: 1400, height: 1898, alt: "The printed wedding invitation, English side" },
+    telugu: { src: "/sairamyam/card/card2.jpg", width: 1400, height: 1958, alt: "The printed wedding invitation, Telugu side" },
   },
 
   /** The couple's wedding tag, shown on the doors, at the knot and at the finale. */
@@ -147,15 +155,15 @@ export const wedding = {
 
   /**
    * Two photographs shown under the akshintalu shower. Leave `src` empty to show the
-   * framed placeholder; drop images in /public/photos and set the path, e.g. "/photos/sai.jpg".
+   * framed placeholder; drop images in /public/sairamyam/photos and set the path, e.g. "/sairamyam/photos/sai.jpg".
    */
   photos: [
-    { src: "/photos/groom.jpg", alt: "Sai Kumar, the groom", caption: "Sai Kumar", captionTe: "సాయి కుమార్" },
-    { src: "/photos/bride.jpg", alt: "Ramya, the bride", caption: "Ramya", captionTe: "రమ్య" },
+    { src: "/sairamyam/photos/groom.jpg", alt: "Sai Kumar, the groom", caption: "Sai Kumar", captionTe: "సాయి కుమార్" },
+    { src: "/sairamyam/photos/bride.jpg", alt: "Ramya, the bride", caption: "Ramya", captionTe: "రమ్య" },
   ],
 
   music: {
-    src: "/music/seetha-kalyana-vaibhogame.mp3",
+    src: "/sairamyam/music/seetha-kalyana-vaibhogame.mp3",
     title: "Seetha Kalyana Vaibhogame",
   },
 } as const;

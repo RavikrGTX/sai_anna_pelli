@@ -5,9 +5,9 @@ import { Check, Link2, Share2 } from "lucide-react";
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 
 const noop = () => () => {};
-import { Monogram } from "@/components/Monogram";
-import { Deepam, Toranam } from "@/components/ornaments";
-import { coupleLine, wedding } from "@/lib/wedding";
+import { Monogram } from "./Monogram";
+import { Deepam, Toranam } from "./ornaments";
+import { coupleLine, INVITE_URL, wedding } from "../lib/wedding";
 import { CoupleTag, Reveal } from "./primitives";
 import { CouplePortraits } from "./CouplePortraits";
 
@@ -167,7 +167,7 @@ function Share() {
   const [copied, setCopied] = useState(false);
   const canShare = useSyncExternalStore(noop, () => typeof navigator.share === "function", () => false);
 
-  const url = () => window.location.origin + window.location.pathname;
+  const url = () => INVITE_URL;
 
   const whatsapp = () => {
     window.open(`https://wa.me/?text=${encodeURIComponent(shareText(url()))}`, "_blank", "noopener,noreferrer");

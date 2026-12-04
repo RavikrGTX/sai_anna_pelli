@@ -2,10 +2,10 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { Monogram } from "@/components/Monogram";
+import { Monogram } from "./Monogram";
 import { CoupleTag } from "./primitives";
-import { LotusMandala, Toranam } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { LotusMandala, Toranam } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { useExperience } from "./ExperienceProvider";
 
 const ease = [0.65, 0, 0.35, 1] as const;
