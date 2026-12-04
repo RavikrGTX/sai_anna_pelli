@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { wedding } from "@/lib/wedding";
+import { wedding } from "../lib/wedding";
 
 type Ctx = {
   /** The doors have been opened — chapters may begin their entrances. */

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { GLYPH_R, GLYPH_S } from "@/lib/glyphs";
+import { GLYPH_R, GLYPH_S } from "../lib/glyphs";
 
 /**
  * S · R — the couple's seal. The S passes over the R: where they cross, the R is

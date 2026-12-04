@@ -2,8 +2,8 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { Corner, Divider } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Corner, Divider } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { ChapterMark, Reveal } from "./primitives";
 
 /**

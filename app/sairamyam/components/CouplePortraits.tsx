@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Monogram } from "@/components/Monogram";
-import { wedding } from "@/lib/wedding";
+import { Monogram } from "./Monogram";
+import { wedding } from "../lib/wedding";
 
 type Photo = (typeof wedding.photos)[number];
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
-import { BetelLeaf, Kalasham, Mangalyam, Saptapadi, Talambralu } from "@/components/ornaments";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type SVGProps } from "react";
+import { BetelLeaf, Kalasham, Mangalyam, Saptapadi, Talambralu } from "./ornaments";
 import { ChapterMark, Reveal, TELUGU_NUMERALS } from "./primitives";
 
 type Rite = {
@@ -54,11 +54,30 @@ const RITES: Rite[] = [
   },
 ];
 
+/** Tailwind's `lg` breakpoint, the width at which the rites switch to the horizontal procession. */
+const DESKTOP = "(min-width: 64rem)";
+
+function subscribeDesktop(onChange: () => void) {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+/**
+ * Only one of the two layouts is ever in the page. (Both used to be rendered, with CSS hiding
+ * one, so the chapter appeared twice wherever that CSS didn't apply, and `rites-title` was
+ * duplicated.) The server renders the phone layout; on a wide screen the procession replaces
+ * it at hydration, while the guest is still at the closed doors.
+ */
 export function Rites() {
+  const desktop = useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(DESKTOP).matches,
+    () => false,
+  );
   return (
     <section id="rites" className="paper relative" aria-labelledby="rites-title">
-      <Horizontal />
-      <Vertical />
+      {desktop ? <Horizontal /> : <Vertical />}
     </section>
   );
 }

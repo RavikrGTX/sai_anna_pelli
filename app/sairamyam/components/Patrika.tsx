@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Download, Expand, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { wedding } from "@/lib/wedding";
+import { wedding } from "../lib/wedding";
 import { ChapterMark, Reveal } from "./primitives";
 
 type Side = "telugu" | "english";

@@ -3,8 +3,8 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Monogram } from "@/components/Monogram";
-import { wedding } from "@/lib/wedding";
+import { Monogram } from "./Monogram";
+import { wedding } from "../lib/wedding";
 import { useExperience } from "./ExperienceProvider";
 import { TELUGU_NUMERALS } from "./primitives";
 

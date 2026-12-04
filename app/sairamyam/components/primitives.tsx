@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
-import { Paisley } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Paisley } from "./ornaments";
+import { wedding } from "../lib/wedding";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

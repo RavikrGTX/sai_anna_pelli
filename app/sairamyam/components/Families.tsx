@@ -2,9 +2,9 @@
 
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
-import { Monogram } from "@/components/Monogram";
-import { Lotus } from "@/components/ornaments";
-import { wedding } from "@/lib/wedding";
+import { Monogram } from "./Monogram";
+import { Lotus } from "./ornaments";
+import { wedding } from "../lib/wedding";
 import { ChapterMark, CoupleTag, Reveal } from "./primitives";
 
 type Person = typeof wedding.groom | typeof wedding.bride;

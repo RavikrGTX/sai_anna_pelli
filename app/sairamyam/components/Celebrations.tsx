@@ -1,9 +1,9 @@
 "use client";
 
 import { CalendarPlus, MapPin } from "lucide-react";
-import { Divider, MorningSun, NightSky } from "@/components/ornaments";
-import { downloadIcs } from "@/lib/calendar";
-import { directionsUrl, wedding, type WeddingEvent } from "@/lib/wedding";
+import { Divider, MorningSun, NightSky } from "./ornaments";
+import { downloadIcs } from "../lib/calendar";
+import { directionsUrl, wedding, type WeddingEvent } from "../lib/wedding";
 import { ChapterMark, Reveal } from "./primitives";
 
 /**
