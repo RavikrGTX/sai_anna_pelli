@@ -19,7 +19,10 @@ npm run build && npm start
 | `app/<slug>/` | One couple's invitation: its own layout, metadata, fonts, CSS, components, data, OG image and icon. |
 | `public/<slug>/` | That couple's images, card scans and music. |
 
-Couples so far: [`sairamyam`](app/sairamyam/README.md) (Sai Kumar & Ramya, 13 Dec 2026).
+Invitations so far (both for the same wedding on 13 Dec 2026):
+
+- [`sairamyam`](app/sairamyam/README.md): Sai Kumar & Ramya, the groom's side.
+- [`ramyawedssai`](app/ramyawedssai/README.md): Ramya & Sai Kumar, the bride's side.
 
 ## Adding a couple
 
