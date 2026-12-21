@@ -116,8 +116,6 @@ const STEPS = [
 ];
 
 export default function Landing() {
-  // Dummy testimonials are marked draft: they show while developing, never on the live site.
-  const shownTestimonials = testimonials.filter((t) => !t.draft || process.env.NODE_ENV === "development");
 
   return (
     <div
@@ -308,7 +306,7 @@ export default function Landing() {
         </section>
 
         {/* ── 06 Testimonials ──────────────────────────────────── */}
-        {shownTestimonials.length > 0 && (
+        {testimonials.length > 0 && (
           <section className={`${styles.section} ${styles.cream}`}>
             <div className={`${styles.centered} ${styles.reveal}`}>
               <Eyebrow n="06" label="Kind words" />
@@ -317,9 +315,9 @@ export default function Landing() {
               </h2>
             </div>
             <ul className={styles.testimonials}>
-              {shownTestimonials.map((t, i) => (
+              {testimonials.map((t, i) => (
                 <li key={i} className={`${styles.testimonial} ${styles.reveal}`}>
-                  {t.draft && <span className={styles.draftBadge}>Dummy · dev only</span>}
+                  {t.draft && <span className={styles.draftBadge}>Sample</span>}
                   <span className={styles.stars} aria-hidden>
                     ★★★★★
                   </span>

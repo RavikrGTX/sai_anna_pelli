@@ -42,10 +42,7 @@ export type Testimonial = {
   name: string;
   /** e.g. "Bride's father, Hyderabad" or "Sai & Ramya, Dec 2026". */
   detail: string;
-  /**
-   * true for layout placeholders. Drafts show only in `npm run dev` (with a "sample" badge)
-   * and never on the live site, so no made-up review is ever published.
-   */
+  /** true for placeholder quotes: they show with a visible "Sample" badge, so no one mistakes them for real reviews. */
   draft?: boolean;
 };
 
