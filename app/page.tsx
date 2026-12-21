@@ -1,15 +1,27 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { Cormorant_Garamond, Inter, Noto_Serif_Telugu, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Inter, Playfair_Display } from "next/font/google";
+import {
+  CalendarPlus,
+  FileDown,
+  Images,
+  Languages,
+  MapPin,
+  Music,
+  Share2,
+  Sparkles,
+  Timer,
+} from "lucide-react";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site";
 import { orders, testimonials, type Order } from "@/lib/showcase";
+import { Countdown } from "./_landing/Countdown";
 import styles from "./page.module.css";
 
-const TITLE = "Join Our Marriage · Wedding Invitation Websites";
+const TITLE = "Join Our Marriage · Your wedding invitation, brought to life";
 const DESCRIPTION =
-  "We turn your printed wedding card into a beautiful invitation website that your guests open like a door, on any phone.";
+  "We turn your wedding invitation card into a living website, with animation, music, maps and a countdown, so the first moment of your wedding is one your guests remember.";
 
-// The same type families as the invitations, so the landing page feels like their first page.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
@@ -23,10 +35,10 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
   display: "swap",
 });
-const notoTelugu = Noto_Serif_Telugu({
-  variable: "--font-noto-telugu",
-  subsets: ["telugu"],
-  weight: ["400", "600"],
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 const inter = Inter({
@@ -53,194 +65,264 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#250910",
+  themeColor: "#1c1a2e",
   width: "device-width",
   initialScale: 1,
 };
 
-/** What a guest moves through inside every invitation, in the patrika's own order. */
-const CHAPTERS = [
-  { n: "౦", title: "The doors", text: "Carved doors under a mango-leaf toranam. One tap opens them and the music begins." },
-  { n: "౧", title: "Invocation & shloka", text: "Vinayaka, the blessings and your shloka, lighting up word by word." },
-  { n: "౨", title: "Two families", text: "Both houses and their elders, joined by a single thread." },
-  { n: "౩", title: "The muhurtham", text: "A panchangam dial turns to your lagnam, then counts down to the moment." },
-  { n: "౪", title: "The rites", text: "Kanyadanam to Saptapadi, explained for every guest." },
-  { n: "౫", title: "Celebrations", text: "Each event with its venue, directions and a save-to-calendar button." },
-  { n: "౬", title: "Your printed card", text: "Both sides of the real card, to view full size or download." },
-  { n: "౭", title: "Akshintalu", text: "Guests shower blessings by the deepam, then pass the invitation on." },
+/** Falling petals and gold flecks in the hero. Fixed values, so server and client agree. */
+const PETALS = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 37) % 100,
+  delay: -((i * 1.7) % 14),
+  dur: 11 + ((i * 3) % 8),
+  size: 0.55 + ((i * 7) % 5) * 0.14,
+  sway: (i % 2 ? 1 : -1) * (2 + (i % 4)),
+  gold: i % 3 === 0,
+}));
+
+const MAGIC = [
+  { title: "An opening worth waiting for", text: "Envelopes unseal, curtains part, petals fall. Your guests' first tap feels like an event." },
+  { title: "Your names, written in light", text: "Lettering that draws itself, monograms that shimmer, photos that drift into place." },
+  { title: "Music from the first moment", text: "The song you choose begins as the invitation opens." },
+  { title: "Your story, as they scroll", text: "How you met, the families, the day's events, each one arriving with its own motion." },
 ];
 
-const ORDER_STEPS = [
-  { n: "౧", title: "Send us your card", text: "A photo or PDF of your printed patrika, with your photos and favourite song." },
-  { n: "౨", title: "We bring it to life", text: "Every word, date and name from your card, set into its chapters." },
-  { n: "౩", title: "Share one link", text: "joinourmarriage.com/your-names, ready for every guest, near and far." },
+const ESSENTIALS = [
+  { Icon: MapPin, title: "Directions in one tap", text: "Every venue opens straight in maps. No more \"where exactly is it?\" calls." },
+  { Icon: CalendarPlus, title: "Save to calendar", text: "Each event lands in your guests' calendars with the time and place." },
+  { Icon: Music, title: "Your song", text: "Background music with a simple on/off, so it never surprises anyone." },
+  { Icon: Images, title: "Photos & your story", text: "Your portraits and moments, framed and animated." },
+  { Icon: FileDown, title: "Your printed card, too", text: "The original card stays inside, to view full size or download." },
+  { Icon: Share2, title: "Share anywhere", text: "One link with a rich preview for WhatsApp, Instagram, SMS or email." },
+];
+
+const STYLES = [
+  { name: "Classic ivory", colors: ["#f6efe2", "#c9a45c", "#2b2a3a"] },
+  { name: "Garden florals", colors: ["#f3d9dc", "#8fa58c", "#b5646b"] },
+  { name: "Royal gold", colors: ["#3b101b", "#d8b66a", "#f1dca0"] },
+  { name: "Modern minimal", colors: ["#ffffff", "#111111", "#bdbdbd"] },
+  { name: "Sunset & beach", colors: ["#f7c59f", "#ef8354", "#2a6f97"] },
+  { name: "Vintage lace", colors: ["#efe6da", "#a68a64", "#6b4f3a"] },
+  { name: "Bold & colourful", colors: ["#e63973", "#ffb703", "#219ebc"] },
+  { name: "Midnight & stars", colors: ["#14213d", "#e5e5e5", "#fca311"] },
+  { name: "Two languages", colors: ["#fbf7f1", "#7a5c99", "#c9a45c"] },
+  { name: "Rustic charm", colors: ["#d4c4a8", "#6a7b53", "#7f5539"] },
+];
+
+const STEPS = [
+  { title: "Message us on Instagram", text: "Send a photo or PDF of your card, a few pictures and the song you love." },
+  { title: "We bring it to life", text: "We design your invitation from your card, with the motion and details to match." },
+  { title: "Share one link", text: "joinourmarriage.com/your-names, ready for every guest, near and far." },
 ];
 
 export default function Landing() {
-  // Drafts are layout placeholders: visible while developing, never on the live site.
+  // Dummy testimonials are marked draft: they show while developing, never on the live site.
   const shownTestimonials = testimonials.filter((t) => !t.draft || process.env.NODE_ENV === "development");
 
   return (
     <div
-      className={`${styles.page} ${playfair.variable} ${cormorant.variable} ${notoTelugu.variable} ${inter.variable}`}
+      className={`${styles.page} ${playfair.variable} ${cormorant.variable} ${greatVibes.variable} ${inter.variable}`}
     >
-      {/* ── Threshold ─────────────────────────────────────────── */}
+      {/* ── Hero ─────────────────────────────────────────────── */}
       <header className={styles.hero}>
-        <Toranam id="toranam-top" />
-        <div className={styles.heroInner}>
-          <p className={styles.brand}>
+        <div className={styles.petals} aria-hidden>
+          {PETALS.map((p, i) => (
+            <span
+              key={i}
+              className={p.gold ? styles.fleck : styles.petal}
+              style={
+                {
+                  "--x": `${p.x}%`,
+                  "--delay": `${p.delay}s`,
+                  "--dur": `${p.dur}s`,
+                  "--size": p.size,
+                  "--sway": `${p.sway}rem`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+
+        <nav className={styles.nav}>
+          <span className={styles.brand}>
             <RingsMark />
             Join Our Marriage
-          </p>
+          </span>
+          <InstagramLink className={styles.navLink} label="Message us" />
+        </nav>
 
-          <div className={styles.arch}>
-            <p lang="te" className={styles.blessing}>
-              శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు
-            </p>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Wedding invitation websites</p>
             <h1 className={styles.headline}>
-              Your wedding card,
-              <br />
-              <em>opened like a door.</em>
+              Your invitation card, <em>brought to life.</em>
             </h1>
-            <p lang="te" className={styles.heroTelugu}>
-              మీ శుభలేఖ — ఒక అందమైన వెబ్‌సైట్‌గా
+            <p className={styles.lede}>
+              We turn your wedding card into a living invitation, with animation, music, maps and a countdown, so the
+              very first moment of your wedding is one your guests remember.
             </p>
-            <p className={styles.heroLede}>
-              We turn your printed patrika into an invitation your guests step into: they hear the music, walk
-              through the rites and count down to your muhurtham, from anywhere in the world.
-            </p>
+            <div className={styles.actions}>
+              <a href="#projects" className={styles.primary}>
+                See our work
+              </a>
+              <InstagramLink className={styles.ghost} label="Message us on Instagram" />
+            </div>
           </div>
 
-          <div className={styles.actions}>
-            {/* Plain links on purpose: an invitation loads fresh with only its own styles. */}
-            <a href="#orders" className={styles.primary}>
-              See our previous orders
-            </a>
-            <InstagramButton variant="ghost" />
-          </div>
+          <EnvelopeScene />
         </div>
+
         <a href="#story" className={styles.scrollCue} aria-label="Read our story">
           <span />
         </a>
       </header>
 
       <main>
-        {/* ── ౧ The card ─────────────────────────────────────────── */}
-        <section id="story" className={`${styles.section} ${styles.ivory}`}>
-          <div className={`${styles.split} ${styles.reveal}`}>
-            <div className={styles.cardStack} aria-hidden>
-              <Image
-                src="/sairamyam/card/card2.jpg"
-                alt=""
-                width={1400}
-                height={1958}
-                sizes="(min-width: 56rem) 18rem, 55vw"
-                className={styles.cardBack}
-              />
-              <Image
-                src="/sairamyam/card/card1.jpg"
-                alt=""
-                width={1400}
-                height={1898}
-                sizes="(min-width: 56rem) 18rem, 55vw"
-                className={styles.cardFront}
-              />
-            </div>
-            <div className={styles.copy}>
-              <ChapterMark n="౧" label="It begins with your card" />
+        {/* ── 01 The card ──────────────────────────────────────── */}
+        <section id="story" className={`${styles.section} ${styles.light}`}>
+          <div className={styles.split}>
+            <div className={`${styles.copy} ${styles.reveal}`}>
+              <Eyebrow n="01" label="Where it begins" />
               <h2 className={styles.title}>
-                Every word on your patrika was <em>chosen</em> by your family.
+                Every wedding begins with <em>an invitation.</em>
               </h2>
               <p className={styles.body}>
-                The shloka, the muhurtham, the names of the elders, the order of the blessings. A printed card
-                carries all of it, but it reaches only the guests it can be handed to, and then it stays in an
-                envelope.
+                It is the first thing your guests ever see of your wedding. You chose every word, every colour, every
+                detail on it.
               </p>
               <p className={styles.body}>
-                We keep every line exactly as your family wrote it, and give it somewhere to live.
+                And then it is glanced at once, the directions get sent in a separate message, the date gets
+                forgotten, and the card ends up in a drawer.
               </p>
+            </div>
+            <div className={styles.paperStage} aria-hidden>
+              <div className={styles.paper}>
+                <span className={styles.paperSmall}>Together with their families</span>
+                <span className={styles.paperNames}>Aria &amp; Sam</span>
+                <span className={styles.paperSmall}>request the pleasure of your company</span>
+                <span className={styles.paperRule} />
+                <span className={styles.paperSmall}>Saturday · the fourteenth of February</span>
+              </div>
+              <p className={styles.paperCaption}>Beautiful. But still.</p>
             </div>
           </div>
         </section>
 
-        {/* ── ౨ The chapters ─────────────────────────────────────── */}
-        <section className={`${styles.section} ${styles.ivoryDeep}`}>
+        {/* ── 02 We add life ───────────────────────────────────── */}
+        <section className={`${styles.section} ${styles.dark}`}>
+          <div className={styles.glow} aria-hidden />
+          <div className={styles.split}>
+            <PhoneScene />
+            <div className={`${styles.copy} ${styles.reveal}`}>
+              <Eyebrow n="02" label="We add life to it" />
+              <h2 className={styles.title}>
+                Same card. Now it <em>moves, sings and shines.</em>
+              </h2>
+              <ul className={styles.magic}>
+                {MAGIC.map((m) => (
+                  <li key={m.title} className={styles.reveal}>
+                    <Sparkles className={styles.magicIcon} aria-hidden />
+                    <div>
+                      <h3>{m.title}</h3>
+                      <p>{m.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 03 Essentials ────────────────────────────────────── */}
+        <section className={`${styles.section} ${styles.light}`}>
           <div className={`${styles.centered} ${styles.reveal}`}>
-            <ChapterMark n="౨" label="We turn its pages into chapters" />
+            <Eyebrow n="03" label="Everything in one link" />
             <h2 className={styles.title}>
-              Not a picture of your card. <em>A journey through it.</em>
+              Everything your guests need, <em>one tap away.</em>
+            </h2>
+          </div>
+          <div className={styles.essentials}>
+            <div className={`${styles.countdownTile} ${styles.reveal}`}>
+              <Timer className={styles.tileIcon} aria-hidden />
+              <h3>A live countdown</h3>
+              <p>Ticking down to your big day, every time a guest opens the link.</p>
+              <Countdown className={styles.countdown} unitClassName={styles.countUnit} />
+            </div>
+            {ESSENTIALS.map(({ Icon, title, text }) => (
+              <div key={title} className={`${styles.tile} ${styles.reveal}`}>
+                <Icon className={styles.tileIcon} aria-hidden />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 04 Every celebration ─────────────────────────────── */}
+        <section className={`${styles.section} ${styles.blush}`}>
+          <div className={`${styles.centered} ${styles.reveal}`}>
+            <Eyebrow n="04" label="Made for every celebration" />
+            <h2 className={styles.title}>
+              Your wedding, your traditions, <em>your style.</em>
             </h2>
             <p className={styles.body}>
-              Like the numbered pages of a patrika, every invitation unfolds in chapters as your guest scrolls.
+              Grand or intimate, traditional or modern, in English or your mother tongue. Every invitation is designed
+              from your own card, so it looks like you and no one else.
             </p>
           </div>
-          <ol className={styles.chapters}>
-            {CHAPTERS.map((c) => (
-              <li key={c.n} className={`${styles.chapter} ${styles.reveal}`}>
-                <span lang="te" className={styles.chapterNumeral} aria-hidden>
-                  {c.n}
-                </span>
-                <h3 className={styles.chapterTitle}>{c.title}</h3>
-                <p className={styles.chapterText}>{c.text}</p>
-              </li>
+          <div className={styles.marquee} aria-label="Some of the styles we design">
+            {[0, 1].map((copy) => (
+              <ul key={copy} className={styles.marqueeTrack} aria-hidden={copy === 1}>
+                {STYLES.map((s) => (
+                  <li key={s.name} className={styles.styleChip}>
+                    <span className={styles.swatches}>
+                      {s.colors.map((c) => (
+                        <i key={c} style={{ background: c }} />
+                      ))}
+                    </span>
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ol>
+          </div>
+          <p className={`${styles.languagesNote} ${styles.reveal}`}>
+            <Languages aria-hidden /> Any language, or two side by side.
+          </p>
         </section>
 
-        {/* ── ౩ The guests ───────────────────────────────────────── */}
-        <section className={`${styles.section} ${styles.maroon}`}>
-          <Lotus />
+        {/* ── 05 Previous projects ─────────────────────────────── */}
+        <section id="projects" className={`${styles.section} ${styles.light}`}>
           <div className={`${styles.centered} ${styles.reveal}`}>
-            <ChapterMark n="౩" label="Your guests step inside" />
+            <Eyebrow n="05" label="Our previous projects" />
             <h2 className={styles.title}>
-              The aunt in America and the neighbour next door <em>open the same doors.</em>
+              Cards we have <em>brought to life.</em>
             </h2>
+            <p className={styles.body}>Each one began as a printed card. Tap to open the real invitation.</p>
           </div>
-          <ul className={styles.gifts}>
-            <li className={styles.reveal}>
-              <h3>On every phone</h3>
-              <p>Made for the screen your guests already hold. Nothing to install, nothing to sign up for.</p>
-            </li>
-            <li className={styles.reveal}>
-              <h3>Directions in one tap</h3>
-              <p>Every venue opens in maps, and every event saves straight to their calendar.</p>
-            </li>
-            <li className={styles.reveal}>
-              <h3>Shared on WhatsApp</h3>
-              <p>A rich preview with your names, so the invitation travels from family group to family group.</p>
-            </li>
-          </ul>
-        </section>
-
-        {/* ── ౪ Previous orders ──────────────────────────────────── */}
-        <section id="orders" className={`${styles.section} ${styles.ivory}`}>
-          <div className={`${styles.centered} ${styles.reveal}`}>
-            <ChapterMark n="౪" label="Our previous orders" />
-            <h2 className={styles.title}>
-              Families who <em>opened their doors</em> with us.
-            </h2>
-            <p className={styles.body}>Each one began as a printed card. Tap to step inside.</p>
-          </div>
-          <ul className={styles.orders}>
+          <ul className={styles.projects}>
             {orders.map((o) => (
-              <OrderCard key={o.slug} order={o} />
+              <ProjectCard key={o.slug} order={o} />
             ))}
           </ul>
         </section>
 
-        {/* ── ౫ Testimonials ─────────────────────────────────────── */}
+        {/* ── 06 Testimonials ──────────────────────────────────── */}
         {shownTestimonials.length > 0 && (
-          <section className={`${styles.section} ${styles.ivoryDeep}`}>
+          <section className={`${styles.section} ${styles.cream}`}>
             <div className={`${styles.centered} ${styles.reveal}`}>
-              <ChapterMark n="౫" label="Words from our families" />
+              <Eyebrow n="06" label="Kind words" />
               <h2 className={styles.title}>
-                Blessings, <em>in their words.</em>
+                What our couples <em>say.</em>
               </h2>
             </div>
             <ul className={styles.testimonials}>
               {shownTestimonials.map((t, i) => (
                 <li key={i} className={`${styles.testimonial} ${styles.reveal}`}>
-                  {t.draft && <span className={styles.draftBadge}>Sample · dev only</span>}
+                  {t.draft && <span className={styles.draftBadge}>Dummy · dev only</span>}
+                  <span className={styles.stars} aria-hidden>
+                    ★★★★★
+                  </span>
                   <blockquote>
                     <p>“{t.quote}”</p>
                   </blockquote>
@@ -252,33 +334,27 @@ export default function Landing() {
           </section>
         )}
 
-        {/* ── Close: how to order ────────────────────────────────── */}
-        <section id="order" className={`${styles.section} ${styles.maroon} ${styles.close}`}>
-          <Toranam id="toranam-close" />
+        {/* ── Close ────────────────────────────────────────────── */}
+        <section id="order" className={`${styles.section} ${styles.dark} ${styles.close}`}>
+          <div className={styles.glow} aria-hidden />
           <div className={`${styles.centered} ${styles.reveal}`}>
-            <p lang="te" className={styles.blessing}>
-              శుభస్య శీఘ్రం
-            </p>
+            <p className={styles.script}>Let&rsquo;s begin</p>
             <h2 className={styles.title}>
-              Let&rsquo;s open <em>your</em> doors.
+              Make the first moment of your wedding <em>unforgettable.</em>
             </h2>
           </div>
           <ol className={styles.steps}>
-            {ORDER_STEPS.map((s) => (
-              <li key={s.n} className={styles.reveal}>
-                <span lang="te" className={styles.stepNumeral} aria-hidden>
-                  {s.n}
-                </span>
+            {STEPS.map((s, i) => (
+              <li key={s.title} className={styles.reveal}>
+                <span className={styles.stepNumber}>{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </li>
             ))}
           </ol>
           <div className={`${styles.closeAction} ${styles.reveal}`}>
-            <InstagramButton variant="gold" />
-            <p className={styles.closeNote}>
-              {INSTAGRAM_HANDLE ? `Order your card: DM @${INSTAGRAM_HANDLE}` : "Orders open on Instagram"}
-            </p>
+            <InstagramLink className={styles.primary} label="Message us on Instagram" />
+            {INSTAGRAM_HANDLE && <p className={styles.handle}>@{INSTAGRAM_HANDLE}</p>}
           </div>
         </section>
       </main>
@@ -286,16 +362,111 @@ export default function Landing() {
       <footer className={styles.footer}>
         <RingsMark />
         <span>© joinourmarriage.com</span>
+        {INSTAGRAM_URL && (
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <InstagramGlyph />
+          </a>
+        )}
       </footer>
     </div>
   );
 }
 
-function OrderCard({ order }: { order: Order }) {
+/** The hero's opening: an envelope unseals, the card rises, and its details come alive around it. */
+function EnvelopeScene() {
+  return (
+    <div className={styles.scene} aria-hidden>
+      <div className={styles.halo} />
+      <div className={styles.envelope}>
+        <div className={styles.envBack} />
+        {/* Clips the card at the envelope's bottom edge only, so it can rise out of the top. */}
+        <div className={styles.cardWrap}>
+          <div className={styles.card}>
+            <span className={styles.cardSmall}>Together with their families</span>
+            <span className={styles.cardNames}>Aria &amp; Sam</span>
+            <span className={styles.cardSmall}>are getting married</span>
+            <span className={styles.cardRule} />
+            <span className={styles.cardDate}>14 · 02 · 2027</span>
+            <span className={styles.shine} />
+          </div>
+        </div>
+        <div className={styles.envFront} />
+        <div className={styles.flap}>
+          <span className={styles.seal}>
+            <RingsMark />
+          </span>
+        </div>
+      </div>
+      <span className={`${styles.badge} ${styles.badge1}`}>
+        <MapPin /> Directions
+      </span>
+      <span className={`${styles.badge} ${styles.badge2}`}>
+        <CalendarPlus /> Save the date
+      </span>
+      <span className={`${styles.badge} ${styles.badge3}`}>
+        <Music /> Music on
+      </span>
+      <span className={`${styles.badge} ${styles.badge4}`}>
+        <Timer /> 47 days to go
+      </span>
+    </div>
+  );
+}
+
+/** A phone playing a looping, animated invitation. */
+function PhoneScene() {
+  return (
+    <div className={`${styles.phoneStage} ${styles.reveal}`} aria-hidden>
+      <div className={styles.phone}>
+        <div className={styles.screen}>
+          <div className={styles.screenSky} />
+          <span className={styles.screenSpark} style={{ left: "18%", top: "14%" }} />
+          <span className={styles.screenSpark} style={{ left: "78%", top: "22%", animationDelay: "-1.2s" }} />
+          <span className={styles.screenSpark} style={{ left: "62%", top: "8%", animationDelay: "-2.1s" }} />
+          <svg viewBox="0 0 100 100" className={styles.monogram}>
+            <circle cx="50" cy="50" r="44" />
+            <circle cx="50" cy="50" r="38" />
+            <text x="50" y="60" textAnchor="middle">
+              A&amp;S
+            </text>
+          </svg>
+          <p className={styles.screenNames}>Aria &amp; Sam</p>
+          <p className={styles.screenSub}>are getting married</p>
+          <div className={styles.screenCount}>
+            <span>
+              <b>47</b>days
+            </span>
+            <span>
+              <b>09</b>hrs
+            </span>
+            <span>
+              <b>26</b>min
+            </span>
+          </div>
+          <div className={styles.screenButtons}>
+            <span>
+              <MapPin /> Directions
+            </span>
+            <span>
+              <CalendarPlus /> Save
+            </span>
+          </div>
+          <div className={styles.screenPetals}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <i key={i} style={{ left: `${8 + i * 12}%`, animationDelay: `${-i * 0.9}s` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ order }: { order: Order }) {
   return (
     <li className={styles.reveal}>
-      <a href={`/${order.slug}`} className={styles.order}>
-        <div className={styles.orderCover}>
+      <a href={`/${order.slug}`} className={styles.project}>
+        <div className={styles.projectCover}>
           <Image
             src={order.card.src}
             alt={`The printed wedding card of ${order.couple}`}
@@ -309,17 +480,12 @@ function OrderCard({ order }: { order: Order }) {
             ))}
           </div>
         </div>
-        <div className={styles.orderBody}>
-          <p lang="te" className={styles.orderTelugu}>
-            {order.coupleTe}
+        <div className={styles.projectBody}>
+          <h3 className={styles.projectCouple}>{order.couple}</h3>
+          <p className={styles.projectMeta}>
+            {order.side} · {order.date}
           </p>
-          <h3 className={styles.orderCouple}>{order.couple}</h3>
-          <p className={styles.orderMeta}>
-            {order.side}
-            <br />
-            {order.date}
-          </p>
-          <span className={styles.orderLink}>
+          <span className={styles.projectLink}>
             Open the invitation <span aria-hidden>→</span>
           </span>
         </div>
@@ -328,67 +494,29 @@ function OrderCard({ order }: { order: Order }) {
   );
 }
 
-function InstagramButton({ variant }: { variant: "ghost" | "gold" }) {
-  const cls = variant === "gold" ? styles.gold : styles.ghost;
+function InstagramLink({ className, label }: { className: string; label: string }) {
   if (!INSTAGRAM_URL) {
     return (
-      <span className={`${cls} ${styles.disabled}`} aria-disabled>
+      <span className={`${className} ${styles.disabled}`} aria-disabled>
         <InstagramGlyph />
-        Instagram link coming soon
+        Instagram coming soon
       </span>
     );
   }
   return (
-    <a href={INSTAGRAM_URL} className={cls} target="_blank" rel="noopener noreferrer">
+    <a href={INSTAGRAM_URL} className={className} target="_blank" rel="noopener noreferrer">
       <InstagramGlyph />
-      Order on Instagram
+      {label}
     </a>
   );
 }
 
-function ChapterMark({ n, label }: { n: string; label: string }) {
+function Eyebrow({ n, label }: { n: string; label: string }) {
   return (
-    <p className={styles.chapterMark}>
-      <span lang="te" aria-hidden>
-        {n}
-      </span>
+    <p className={styles.eyebrowNumbered}>
+      <span>{n}</span>
       {label}
     </p>
-  );
-}
-
-/** A string of mango leaves and marigolds, as hung over a doorway. */
-function Toranam({ id }: { id: string }) {
-  return (
-    <svg className={styles.toranam} aria-hidden preserveAspectRatio="none">
-      <defs>
-        <pattern id={id} width="44" height="58" patternUnits="userSpaceOnUse">
-          <path d="M0 4 Q11 9 22 4 T44 4" fill="none" stroke="#c6a15b" strokeWidth="1.2" />
-          <path d="M11 6 C4 20 6 36 11 50 C16 36 18 20 11 6Z" fill="#3f6b4f" />
-          <path d="M11 9 L11 46" stroke="#6f9a72" strokeWidth="0.8" />
-          <circle cx="33" cy="15" r="7" fill="#dba52a" />
-          <circle cx="33" cy="15" r="4.2" fill="#e9b84a" />
-          <circle cx="33" cy="15" r="1.6" fill="#a8162f" />
-          <circle cx="33" cy="26" r="1.6" fill="#c6a15b" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="58" fill={`url(#${id})`} />
-    </svg>
-  );
-}
-
-function Lotus() {
-  return (
-    <svg viewBox="0 0 120 40" className={styles.lotus} aria-hidden>
-      <g fill="none" stroke="currentColor" strokeWidth="1.1">
-        <path d="M60 36 C50 26 50 12 60 4 C70 12 70 26 60 36Z" />
-        <path d="M60 36 C46 32 38 22 38 12 C50 14 58 24 60 36Z" />
-        <path d="M60 36 C74 32 82 22 82 12 C70 14 62 24 60 36Z" />
-        <path d="M60 36 C42 38 28 32 22 24 C38 22 52 28 60 36Z" />
-        <path d="M60 36 C78 38 92 32 98 24 C82 22 68 28 60 36Z" />
-        <path d="M4 38 H44 M76 38 H116" />
-      </g>
-    </svg>
   );
 }
 
@@ -396,7 +524,7 @@ function RingsMark() {
   return (
     <svg viewBox="0 0 40 24" className={styles.rings} aria-hidden>
       <circle cx="14" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="26" cy="12" r="9" fill="none" stroke="#dba52a" strokeWidth="1.6" />
+      <circle cx="26" cy="12" r="9" fill="none" stroke="#c9a45c" strokeWidth="1.6" />
     </svg>
   );
 }

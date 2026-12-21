@@ -49,25 +49,27 @@ export type Testimonial = {
   draft?: boolean;
 };
 
-// TODO: Ravi to replace these with real words from families (and remove `draft`).
+// TODO: replace these dummy quotes with real words from families, then remove `draft`.
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Placeholder: what the family felt when they first opened their invitation. Replace with a real quote.",
-    name: "Family name",
-    detail: "Relation, city",
+      "Our guests kept messaging us just to say how beautiful the invitation was. It set the mood for the whole wedding.",
+    name: "Sample couple",
+    detail: "Dummy testimonial",
     draft: true,
   },
   {
-    quote: "Placeholder: what guests said when they received the link. Replace with a real quote.",
-    name: "Family name",
-    detail: "Relation, city",
+    quote:
+      "The elders loved that the map opened in one tap, and our friends abroad felt part of it from day one.",
+    name: "Sample family",
+    detail: "Dummy testimonial",
     draft: true,
   },
   {
-    quote: "Placeholder: what it was like to order. Replace with a real quote.",
-    name: "Family name",
-    detail: "Relation, city",
+    quote:
+      "We just sent a photo of our card. What came back felt like a little film of our wedding.",
+    name: "Sample couple",
+    detail: "Dummy testimonial",
     draft: true,
   },
 ];
